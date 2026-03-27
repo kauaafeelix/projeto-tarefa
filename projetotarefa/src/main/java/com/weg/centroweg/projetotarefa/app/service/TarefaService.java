@@ -85,8 +85,12 @@ public class TarefaService {
         Tarefa tarefa = tarefaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Tarefa não encontrado"));
 
+        Projeto projeto = projetoRepository.findById(request.projetoId())
+                .orElseThrow(() -> new RuntimeException("Projeto não encontrado"));
+
         tarefa.setNome(request.nome());
         tarefa.setDescricao(request.descricao());
+        tarefa.setProjeto(projeto);
 
         tarefaRepository.save(tarefa);
 
